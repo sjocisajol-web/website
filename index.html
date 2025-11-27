@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Joci Sajol | Personal Website</title>
+  <style>
+    /* RESET */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f4ebe6;
+      color: #3a3a3a;
+      scroll-behavior: smooth;
+    }
+
+    /* HEADER */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background-color: #e6d4c8;
+      padding: 18px 0;
+      z-index: 1000;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      transition: background-color 0.3s ease;
+    }
+
+    header nav {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+    }
+
+    header nav a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #3a3a3a;
+      font-size: 1.1rem;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: background-color 0.3s, color 0.3s;
+      cursor: pointer;
+    }
+
+    header nav a:hover {
+      background-color: #d6b7a1;
+      color: #fff;
+    }
+
+    header nav a.active {
+      background-color: #c49a87;
+      color: white;
+      box-shadow: 0 2px 8px rgba(196, 154, 135, 0.6);
+    }
+
+    /* SECTIONS */
+    .section {
+      padding: 140px 5% 80px;
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
+      opacity: 0;
+      transform: translateY(20px);
+      animation-fill-mode: forwards;
+      animation-duration: 0.7s;
+      animation-timing-function: ease-out;
+    }
+
+    /* fadeIn animation */
+    .fadeIn {
+      animation-name: fadeInUp;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* FLEX CONTAINER */
+    .flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    /* BIO */
+    #bio h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    #bio p {
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+      line-height: 1.5;
+      max-width: 600px;
+    }
+
+    #bio .social-icons img {
+      width: 32px;
+      margin-right: 15px;
+      vertical-align: middle;
+      cursor: pointer;
+      filter: grayscale(40%);
+      transition: filter 0.3s ease;
+    }
+
+    #bio .social-icons img:hover {
+      filter: grayscale(0%);
+    }
+
+    /* BIO IMAGE LARGE */
+    .profile-img {
+      width: 350px;
+      max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      flex-shrink: 0;
+    }
+
+    /* CERTIFICATES */
+    .section-title {
+      font-size: 2.6rem;
+      margin-bottom: 40px;
+      font-weight: 700;
+      color: #7b5e57;
+      text-align: center;
+      font-family: 'Georgia', serif;
+    }
+
+    .certificate-box {
+      border: 2px solid #d9c8be;
+      background: #fff;
+      padding: 30px;
+      margin-bottom: 40px;
+      border-radius: 12px;
+      display: flex;
+      gap: 30px;
+      align-items: center;
+      box-shadow: 2px 2px 10px rgba(180, 150, 130, 0.15);
+      opacity: 0;
+      animation-fill-mode: forwards;
+      animation-duration: 0.8s;
+      animation-timing-function: ease-out;
+    }
+
+    /* animate each certificate box with slight delay */
+    .certificate-box:nth-child(1) {
+      animation-name: fadeInUp;
+      animation-delay: 0.2s;
+    }
+    .certificate-box:nth-child(2) {
+      animation-name: fadeInUp;
+      animation-delay: 0.4s;
+    }
+    .certificate-box:nth-child(3) {
+      animation-name: fadeInUp;
+      animation-delay: 0.6s;
+    }
+
+    .certificate-box img {
+      width: 280px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      flex-shrink: 0;
+    }
+
+    .certificate-box div h2 {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+      color: #5b4336;
+    }
+
+    .certificate-box div p {
+      font-size: 1rem;
+      line-height: 1.5;
+      max-width: 600px;
+      color: #4a423a;
+    }
+
+    /* HOBBIES */
+    .hobby-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .hobby-card {
+      text-align: center;
+      flex: 1 1 30%;
+      max-width: 350px;
+      cursor: pointer;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .hobby-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 22px rgba(0,0,0,0.15);
+    }
+
+    .hobby-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-bottom: 2px solid #d9c8be;
+      transition: transform 0.3s ease;
+    }
+
+    .hobby-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .hobby-card p {
+      font-family: 'Cursive', cursive;
+      font-size: 1.3rem;
+      padding: 12px 0;
+      color: #5b4336;
+    }
+
+    /* HAPPY MESSAGE */
+    #hobbies h2 {
+      text-align: center;
+      margin-top: 50px;
+      font-family: cursive;
+      font-size: 2rem;
+      color: #7b5e57;
+      font-style: italic;
+      letter-spacing: 3px;
+    }
+
+    /* RESUME */
+    #resume h2 {
+      font-size: 2.4rem;
+      margin-bottom: 30px;
+      color: #7b5e57;
+      font-family: 'Georgia', serif;
+      text-align: center;
+    }
+
+    .resume-img {
+      width: 100%;
+      max-width: 900px;
+      border-radius: 12px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+      display: block;
+      margin: 0 auto;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease forwards;
+      animation-delay: 0.5s;
+    }
+
+    /* SOCIAL */
+    #social h1 {
+      font-size: 2.6rem;
+      margin-bottom: 30px;
+      font-weight: 700;
+      color: #7b5e57;
+      font-family: 'Georgia', serif;
+    }
+
+    #social .flex {
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+
+    #social div {
+      max-width: 500px;
+    }
+
+    #social p {
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+    }
+
+    #social p span.icon {
+      width: 24px;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 10px;
+    }
+
+    .footer-photo {
+      width: 280px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      flex-shrink: 0;
+    }
+
+    /* MOBILE */
+    @media (max-width: 860px) {
+      header nav {
+        gap: 30px;
+        font-size: 1rem;
+      }
+
+      .flex {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      #bio p, .certificate-box div p {
+        max-width: 100%;
+      }
+
+      .certificate-box {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .certificate-box img {
+        margin-bottom: 20px;
+      }
+
+      .hobby-grid {
+        flex-direction: column;
+        gap: 25px;
+      }
+
+      .hobby-card {
+        max-width: 100%;
+      }
+
+      #social .flex {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-photo {
+        margin-top: 25px;
+        width: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav id="navbar">
+      <a href="#bio" class="active">BIO</a>
+      <a href="#certificates">CERTIFICATE</a>
+      <a href="#hobbies">HOBBIES</a>
+      <a href="#resume">RESUME</a>
+      <a href="#social">SOCIAL MEDIA</a>
+    </nav>
+  </header>
+
+  <!-- BIO -->
+  <section id="bio" class="section fadeIn">
+    <div class="flex">
+      <div>
+        <h1>Joci Sajol</h1>
+        <p>I love creating, exploring, learning new things, and sharing my journey online.</p>
+        <p>@mwaposjociite</p>
+        <div class="social-icons">
+          <img src="instagram.png" alt="Instagram" />
+          <img src="facebook.png" alt="Facebook" />
+          <img src="tiktok.png" alt="TikTok" />
+        </div>
+      </div>
+      <img src="joci.jpg" alt="Joci Sajol" class="profile-img" />
+    </div>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section id="certificates" class="section fadeIn">
+    <h2 class="section-title">Certificate</h2>
+  
+    <div class="certificate-box">
+      <img src="cert1.jpg" alt="CS202: Discrete Structures" />
+      <div>
+        <h2>CS202: Discrete Structures</h2>
+        <p>This course introduces the fundamental mathematical concepts used in computer science, including logic, set theory, functions, relations, combinatorics, and graph theory. Students learn how to apply these concepts to solve problems and reason rigorously about computational processes..</p>
+      </div>
+    </div>
+  
+    <div class="certificate-box">
+      <img src="cert2.jpg" alt="CS406: Information Security" />
+      <div>
+        <h2>CS406: Information Security</h2>
+        <p>This course focuses on the principles and practices of protecting information systems against threats and vulnerabilities. Topics include cryptography, network security, authentication, access control, and security policies. Students gain practical experience in analyzing and mitigating security risks.</p>
+      </div>
+    </div>
+  
+    <div class="certificate-box">
+      <img src="cert3.jpg" alt="MA121: Introduction to Statistics" />
+      <div>
+        <h2>MA121: Introduction to Statistics</h2>
+        <p>This course provides the basic concepts and methods used in statistical analysis...</p>
+      </div>
+    </div>
+  </section>
+  
+
+  <!-- HOBBIES -->
+  <section id="hobbies" class="section fadeIn">
+    <h2 class="section-title">Hobbies</h2>
+    <div class="hobby-grid">
+      <div class="hobby-card">
+        <img src="movie.png" alt="Watching movies" />
+        <p>Watching Movies</p>
+      </div>
+
+      <div class="hobby-card">
+        <img src="money.jpg" alt="Making Money" />
+        <p>Making Money</p>
+      </div>
+
+      <div class="hobby-card">
+        <img src="travel.jpg" alt="Sightseeing" />
+        <p>Sightseeing</p>
+      </div>
+    </div>
+
+    <h2>Jocimaps is Happy</h2>
+  </section>
+
+  <!-- RESUME -->
+  <section id="resume" class="section fadeIn">
+    <h2>Resume</h2>
+    <img src="resume.jpg" alt="Resume" class="resume-img" />
+  </section>
+
+  <!-- SOCIAL -->
+  <section id="social" class="section fadeIn">
+    <div class="flex">
+      <div>
+        <h1>Joci Sajol</h1>
+        <p><span class="icon">📸</span> Instagram: <a href="https://instagram.com/https://www.instagram.com/sajoljoci/?igsh=MWlld2Fnb3ltdDgxdA%3D%3D&utm_source=qr" target="_blank">https://www.instagram.com/sajoljoci/?igsh=MWlld2Fnb3ltdDgxdA%3D%3D&utm_source=qr</a></p>
+        <p><span class="icon">📘</span> Facebook: <a href="https://facebook.com/https://www.facebook.com/share/17geipauas/?mibextid=wwXIfr" target="_blank">www.facebook.com/share/17geipauas/?mibextid=wwXIfr</a></p>
+        <p><span class="icon">🎵</span> TikTok: <a href="https://tiktok.com/https://www.tiktok.com/@_lillipup_?_r=1&_t=ZS-91jHq0zZVUS" target="_blank">www.tiktok.com/@_lillipup_?_r=1&_t=ZS-91jHq0zZVUS</a></p>
+      </div>
+      <img src="joci.jpg" alt="Joci Sajol" class="footer-photo" />
+    </div>
+  </section>
+
+  <script>
+    // Change active nav link color on scroll
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('header nav a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 140;
+        if (pageYOffset >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
